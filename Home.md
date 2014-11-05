@@ -1,0 +1,3 @@
+## Windows Note
+
+Just a quick note about using this on WAMP and possibly other Windows stacks. The wamp apache service uses the system user, however node installs uglifyjs in the C:\Users\<Username>\AppData\Roaming\npm of the user that installs it. This creates a permissions problem and the exec call in Uglify.php silently fails. Since this is just a development machine I solved it by changing the wampapache service to use my user account and php exec can now see uglifyjs
